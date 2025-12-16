@@ -1,0 +1,218 @@
+-- Pizza Hub V2.0 Dupe Script
+-- BY: @PizzaHub0
+
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+local Backpack = LocalPlayer:WaitForChild("Backpack")
+local Character = LocalPlayer.Character or LocalPlayer.CharacterAdded:Wait()
+
+-- GUI Создание
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "PizzaHubDupe"
+ScreenGui.Parent = game.CoreGui
+
+local MainFrame = Instance.new("Frame")
+MainFrame.Name = "MainFrame"
+MainFrame.Size = UDim2.new(0, 300, 0, 220)
+MainFrame.Position = UDim2.new(0.5, -150, 0.5, -110)
+MainFrame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+MainFrame.BorderSizePixel = 0
+MainFrame.Active = true
+MainFrame.Draggable = true
+MainFrame.Parent = ScreenGui
+
+local Corner = Instance.new("UICorner")
+Corner.CornerRadius = UDim.new(0, 8)
+Corner.Parent = MainFrame
+
+local Title = Instance.new("TextLabel")
+Title.Name = "Title"
+Title.Size = UDim2.new(1, 0, 0, 40)
+Title.Position = UDim2.new(0, 0, 0, 0)
+Title.BackgroundColor3 = Color3.fromRGB(200, 40, 40)
+Title.Text = "PIZZA HUB V2.0"
+Title.TextColor3 = Color3.white
+Title.Font = Enum.Font.GothamBold
+Title.TextSize = 20
+Title.Parent = MainFrame
+
+local TitleCorner = Instance.new("UICorner")
+TitleCorner.CornerRadius = UDim.new(0, 8)
+TitleCorner.Parent = Title
+
+local AuthorLabel = Instance.new("TextLabel")
+AuthorLabel.Name = "AuthorLabel"
+AuthorLabel.Size = UDim2.new(1, 0, 0, 20)
+AuthorLabel.Position = UDim2.new(0, 0, 0, 40)
+AuthorLabel.BackgroundTransparency = 1
+AuthorLabel.Text = "BY: @PizzaHub0"
+AuthorLabel.TextColor3 = Color3.fromRGB(200, 200, 200)
+AuthorLabel.Font = Enum.Font.Gotham
+AuthorLabel.TextSize = 14
+AuthorLabel.Parent = MainFrame
+
+local DupeButton = Instance.new("TextButton")
+DupeButton.Name = "DupeButton"
+DupeButton.Size = UDim2.new(0.8, 0, 0, 50)
+DupeButton.Position = UDim2.new(0.1, 0, 0.3, 0)
+DupeButton.BackgroundColor3 = Color3.fromRGB(200, 40, 40)
+DupeButton.Text = "DUPE"
+DupeButton.TextColor3 = Color3.white
+DupeButton.Font = Enum.Font.GothamBold
+DupeButton.TextSize = 18
+DupeButton.Parent = MainFrame
+
+local DupeCorner = Instance.new("UICorner")
+DupeCorner.CornerRadius = UDim.new(0, 8)
+DupeCorner.Parent = DupeButton
+
+local StatusLabel = Instance.new("TextLabel")
+StatusLabel.Name = "StatusLabel"
+StatusLabel.Size = UDim2.new(0.9, 0, 0, 30)
+StatusLabel.Position = UDim2.new(0.05, 0, 0.6, 0)
+StatusLabel.BackgroundTransparency = 1
+StatusLabel.Text = "Статус: Готов к дюпу"
+StatusLabel.TextColor3 = Color3.fromRGB(150, 255, 150)
+StatusLabel.Font = Enum.Font.Gotham
+StatusLabel.TextSize = 14
+StatusLabel.Parent = MainFrame
+
+local InstructionFrame = Instance.new("Frame")
+InstructionFrame.Name = "InstructionFrame"
+InstructionFrame.Size = UDim2.new(1, 0, 0, 80)
+InstructionFrame.Position = UDim2.new(0, 0, 1, 0)
+InstructionFrame.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+InstructionFrame.BorderSizePixel = 0
+InstructionFrame.Parent = MainFrame
+
+local InstructionCorner = Instance.new("UICorner")
+InstructionCorner.CornerRadius = UDim.new(0, 8)
+InstructionCorner.Parent = InstructionFrame
+
+local InstructionTitle = Instance.new("TextLabel")
+InstructionTitle.Name = "InstructionTitle"
+InstructionTitle.Size = UDim2.new(1, 0, 0, 20)
+InstructionTitle.Position = UDim2.new(0, 0, 0, 0)
+InstructionTitle.BackgroundTransparency = 1
+InstructionTitle.Text = "Инструкция:"
+InstructionTitle.TextColor3 = Color3.fromRGB(200, 200, 200)
+InstructionTitle.Font = Enum.Font.GothamBold
+InstructionTitle.TextSize = 14
+InstructionTitle.Parent = InstructionFrame
+
+local Instruction1 = Instance.new("TextLabel")
+Instruction1.Name = "Instruction1"
+Instruction1.Size = UDim2.new(1, 0, 0, 20)
+Instruction1.Position = UDim2.new(0, 10, 0, 20)
+Instruction1.BackgroundTransparency = 1
+Instruction1.Text = "1. Пет должен быть на руке"
+Instruction1.TextColor3 = Color3.fromRGB(200, 200, 200)
+Instruction1.Font = Enum.Font.Gotham
+Instruction1.TextSize = 12
+Instruction1.TextXAlignment = Enum.TextXAlignment.Left
+Instruction1.Parent = InstructionFrame
+
+local Instruction2 = Instance.new("TextLabel")
+Instruction2.Name = "Instruction2"
+Instruction2.Size = UDim2.new(1, 0, 0, 20)
+Instruction2.Position = UDim2.new(0, 10, 0, 40)
+Instruction2.BackgroundTransparency = 1
+Instruction2.Text = "2. Пет дюблируется в инвентаре"
+Instruction2.TextColor3 = Color3.fromRGB(200, 200, 200)
+Instruction2.Font = Enum.Font.Gotham
+Instruction2.TextSize = 12
+Instruction2.TextXAlignment = Enum.TextXAlignment.Left
+Instruction2.Parent = InstructionFrame
+
+local Instruction3 = Instance.new("TextLabel")
+Instruction3.Name = "Instruction3"
+Instruction3.Size = UDim2.new(1, 0, 0, 20)
+Instruction3.Position = UDim2.new(0, 10, 0, 60)
+Instruction3.BackgroundTransparency = 1
+Instruction3.Text = "3. Подпишитесь на автора"
+Instruction3.TextColor3 = Color3.fromRGB(200, 200, 200)
+Instruction3.Font = Enum.Font.Gotham
+Instruction3.TextSize = 12
+Instruction3.TextXAlignment = Enum.TextXAlignment.Left
+Instruction3.Parent = InstructionFrame
+
+-- Функция проверки питомца в руке
+local function getPetInHand()
+    if Character then
+        local tool = Character:FindFirstChildOfClass("Tool")
+        if tool then
+            -- Проверяем, что это пет (можно настроить под конкретную игру)
+            if tool:FindFirstChild("Pet") or tool.Name:find("Pet") or tool.Name:find("pet") then
+                return tool
+            end
+        end
+    end
+    return nil
+end
+
+-- Основная функция дюпа
+local function dupePet()
+    local petTool = getPetInHand()
+    
+    if petTool then
+        StatusLabel.Text = "Статус: Дюп в процессе..."
+        StatusLabel.TextColor3 = Color3.fromRGB(255, 255, 150)
+        
+        -- Клонируем пет
+        local clone = petTool:Clone()
+        
+        -- Сохраняем все свойства
+        for _, v in pairs(petTool:GetChildren()) do
+            if v:IsA("BasePart") then
+                local vClone = v:Clone()
+                vClone.Parent = clone
+            end
+        end
+        
+        -- Помещаем в инвентарь
+        clone.Parent = Backpack
+        
+        StatusLabel.Text = "Статус: Дюп успешен!"
+        StatusLabel.TextColor3 = Color3.fromRGB(150, 255, 150)
+        
+        -- Обновляем интерфейс инвентаря (если требуется)
+        wait(1)
+        StatusLabel.Text = "Статус: Готов к дюпу"
+    else
+        StatusLabel.Text = "Статус: Нет питомца в руке!"
+        StatusLabel.TextColor3 = Color3.fromRGB(255, 150, 150)
+        
+        wait(2)
+        StatusLabel.Text = "Статус: Готов к дюпу"
+        StatusLabel.TextColor3 = Color3.fromRGB(150, 255, 150)
+    end
+end
+
+-- Обработчик кнопки
+DupeButton.MouseButton1Click:Connect(function()
+    dupePet()
+end)
+
+-- Эффекты кнопки
+DupeButton.MouseEnter:Connect(function()
+    DupeButton.BackgroundColor3 = Color3.fromRGB(220, 60, 60)
+end)
+
+DupeButton.MouseLeave:Connect(function()
+    DupeButton.BackgroundColor3 = Color3.fromRGB(200, 40, 40)
+end)
+
+-- Автоматическая проверка питомца
+while wait(1) do
+    if getPetInHand() then
+        StatusLabel.Text = "Статус: Пет обнаружен"
+        StatusLabel.TextColor3 = Color3.fromRGB(150, 255, 150)
+        DupeButton.BackgroundColor3 = Color3.fromRGB(200, 40, 40)
+        DupeButton.Text = "DUPE"
+    else
+        StatusLabel.Text = "Статус: Возьмите пет в руку"
+        StatusLabel.TextColor3 = Color3.fromRGB(255, 200, 100)
+        DupeButton.BackgroundColor3 = Color3.fromRGB(100, 100, 100)
+        DupeButton.Text = "ЖДИ ПЕТ..."
+    end
+end
